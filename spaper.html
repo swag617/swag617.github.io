@@ -489,11 +489,11 @@
           <p>Same process, next version in line. Not yet started.</p>
         </div>
       </div>
-      <div class="roadmap-item planned">
-        <div class="roadmap-check">&middot;</div>
+      <div class="roadmap-item done">
+        <div class="roadmap-check">&#10003;</div>
         <div class="roadmap-body">
           <h3>Stage 1: Diagnostics</h3>
-          <p>Exception grouping (one full stack trace per distinct error, then periodic count lines instead of thousands of repeats), plain-English plugin blame that names the plugin behind a stack trace and links any matching <code>compatcheck</code> known issue, and a boot report card summarizing which plugins came up OK, failed, or degraded. Built so it isn't tied to SPaper internals and can later ship as a standalone plugin. Lands on 1.21.11 first, then 26.2, one numbered patch per feature.</p>
+          <p>Landed on 1.21.11 and 26.2 as three numbered patches. Exception grouping shows one full stack trace per distinct error on the live console, then a periodic "repeated N times" line instead of thousands of repeats, while <code>logs/latest.log</code> keeps every raw line. Plain-English plugin blame names the plugin behind each new error and mentions any matching <code>compatcheck</code> known issue. A boot report card right after startup lists which plugins came up OK, failed, or degraded. On the 84-plugin Emberfall test set it correctly called out all three outdated plugins and the two plugins that broke because they depend on one of them. Built with no ties to SPaper internals, so it can later ship as a standalone plugin.</p>
         </div>
       </div>
       <div class="roadmap-item planned">
@@ -571,6 +571,15 @@
 
     <div class="sub-label">Changelog</div>
     <div class="changelog">
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>Stage 1: Diagnostics</h3><span class="chip chip--new">In source &middot; next build</span><time datetime="2026-12-27">Dec 27, 2026</time></div>
+        <ul>
+          <li>Repeated errors are grouped on the live console: the first one prints in full with an <code>#E</code> id, repeats become a summary line every 5 minutes. <code>logs/latest.log</code> is untouched.</li>
+          <li>Each new error gets a plain-English line naming the plugin that most likely caused it, plus any matching <code>compatcheck</code> known issue. If it can't tell, it says so instead of guessing.</li>
+          <li>A boot report card after <code>Done</code>: OK, failed (with the reason), and degraded plugins, including "depends on X, which failed".</li>
+          <li>New commands <code>/spaper errors</code> and <code>/spaper report</code>; every part can be switched off under <code>diagnostics:</code> in <code>spaper.yml</code>.</li>
+        </ul>
+      </div>
       <div class="panel changelog-entry">
         <div class="changelog-head"><h3>v26.2-build.1</h3><span class="chip chip--new">Minecraft 26.2</span><time datetime="2026-12-27">Dec 27, 2026</time></div>
         <ul>
