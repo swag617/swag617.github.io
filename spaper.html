@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPaper · swag617</title>
-<meta name="description" content="SPaper is a private Paper fork scaffolded from Purpur's build tooling, maintained as parallel version branches — a stable 1.21.11 line and a live 26.1.2 line, both carrying the same 19 hand-ported Gale and Pufferfish performance patches.">
+<meta name="description" content="SPaper is a private Paper fork scaffolded from Purpur's build tooling, maintained as parallel version branches: a stable 1.21.11 line and a live 26.1.2 line, both carrying the same 19 hand-ported Gale and Pufferfish performance patches.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -213,6 +213,45 @@
   .roadmap-item.planned h3 { color: var(--text-dim); }
   .roadmap-body p { font-size: 13px; line-height: 1.6; color: var(--text-dim); }
 
+  .release-card { padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; align-items: center; }
+  .release-eyebrow { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .release-eyebrow .icon { width: 14px; height: 14px; }
+  .release-live { width: 7px; height: 7px; border-radius: 50%; background: #2ec4b6; box-shadow: 0 0 0 3px rgba(46,196,182,0.18); }
+  .release-tag { font-family: var(--font-num); font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .release-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); margin-top: 6px; }
+  .release-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .release-lines { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .release-line { background: #191919; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; }
+  .release-line b { font-family: var(--mono); font-weight: 700; color: var(--text); }
+  .release-line span { color: var(--text-dim); font-family: var(--mono); font-size: 11.5px; }
+  .release-line a { color: #c0b3d8; font-family: var(--mono); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .release-line a:hover { color: #fff; }
+
+  .sub-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin: 34px 0 12px; }
+  .changelog { display: flex; flex-direction: column; gap: 2px; }
+  .changelog-entry { padding: 20px 24px; }
+  .changelog-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .changelog-head h3 { font-family: var(--mono); font-size: 14px; font-weight: 700; color: #fff; }
+  .changelog-head time { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+  .changelog ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .changelog li { font-size: 13px; line-height: 1.6; color: var(--text-dim); padding-left: 18px; position: relative; }
+  .changelog li::before { content: '+'; position: absolute; left: 0; color: #2ec4b6; font-family: var(--mono); font-weight: 700; }
+  .changelog li.fix::before { content: '\2022'; color: var(--lore); }
+  .changelog code, .issues code { font-family: var(--mono); font-size: 12px; color: var(--blue); background: rgba(102,126,234,0.1); padding: 1px 5px; border-radius: 3px; }
+  .chip { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--line); color: var(--text-dim); white-space: nowrap; }
+  .chip--stable { color: #2ec4b6; border-color: rgba(46,196,182,0.4); background: rgba(46,196,182,0.08); }
+  .chip--new { color: #c0b3d8; border-color: rgba(118,75,162,0.5); background: rgba(118,75,162,0.1); }
+  .chip--plugin { color: #f2c46d; border-color: rgba(242,196,109,0.4); background: rgba(242,196,109,0.07); }
+  .chip--fixed { color: #2ec4b6; border-color: rgba(46,196,182,0.4); background: rgba(46,196,182,0.08); }
+
+  .issues { display: flex; flex-direction: column; gap: 2px; }
+  .issue { padding: 18px 24px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+  .issue h3 { font-size: 14px; font-weight: 700; color: #fff; }
+  .issue .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .issue p { grid-column: 1 / -1; font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+  .issue p strong { color: var(--text); font-weight: 600; }
+  .issues-note { font-size: 12px; line-height: 1.65; color: var(--text-dim); font-style: italic; opacity: 0.85; margin-top: 12px; }
+
   footer {
     border-top: 2px solid var(--line);
     padding: 26px 40px;
@@ -240,6 +279,11 @@
     .compare-grid { grid-template-columns: 1fr; }
     .stat-row { grid-template-columns: 1fr; }
     .hero { padding: 56px 0 30px; }
+    .release-card { grid-template-columns: 1fr; padding: 22px 20px; }
+    .release-actions { justify-content: flex-start; }
+    .issue { grid-template-columns: 1fr; padding: 16px 20px; }
+    .issue .chips { justify-content: flex-start; }
+    .changelog-entry { padding: 18px 20px; }
   }
 </style>
 </head>
@@ -257,16 +301,20 @@
   <div class="hero">
     <div class="hero-eyebrow">Server Software &middot; Paper Fork</div>
     <h1 class="hero-title">Every patch earns its place. <span class="accent">Every tick feels it.</span></h1>
-    <p class="hero-sub">SPaper starts from <strong>Paper</strong> and adds exactly the <strong>Gale</strong> and <strong>Pufferfish</strong> performance patches that hold up under scrutiny — nothing more. Every one is read against its real current diff, verified against a live <strong>82-plugin production server</strong>, and rejected outright if it risks real gameplay behavior instead of a pure performance win. The result is a fork you can actually reason about: smaller, faster to keep current on new Minecraft versions, and never running a line of code nobody on the team has actually read.</p>
+    <p class="hero-sub">SPaper starts from <strong>Paper</strong> and adds exactly the <strong>Gale</strong> and <strong>Pufferfish</strong> performance patches that hold up under scrutiny, and nothing more. Every one is read against its real current diff, verified against a live <strong>82-plugin production server</strong>, and rejected outright if it risks real gameplay behavior instead of a pure performance win. The result is a fork you can actually reason about: smaller, faster to keep current on new Minecraft versions, and never running a line of code nobody on the team has actually read.</p>
     <div class="hero-tags">
       <span class="tag">70% More Capacity Than Vanilla</span>
       <span class="tag">37.7% Lower Tick Time</span>
       <span class="tag">19 Patches, Fully Audited</span>
       <span class="tag">82-Plugin Verified</span>
-      <span class="tag">1.21.11 + 26.1.2 Available</span>
+      <span class="tag">1.21.11 &middot; 26.1.2 &middot; 26.2</span>
     </div>
     <div class="hero-actions">
-      <a href="https://github.com/swag617/SPaper" target="_blank" class="btn btn-primary">
+      <a href="#releases" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        Download Latest
+      </a>
+      <a href="https://github.com/swag617/SPaper" target="_blank" class="btn btn-ghost">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         Source on GitHub
       </a>
@@ -280,7 +328,7 @@
   <div class="panel diagram-panel">
     <svg viewBox="0 0 680 390" role="img" xmlns="http://www.w3.org/2000/svg">
       <title>SPaper fork lineage</title>
-      <desc>SPaper forks PaperMC/Paper and reuses PurpurMC/Purpur's build tooling only, with none of Purpur's gameplay patches. Milestone 1 (an empty, buildable fork), Milestone 2 (19 hand-ported Gale and Pufferfish performance patches, frozen as a stable 1.21.11 baseline), and Milestone 3 (the same patch stack reconciled and running as a live 26.1.2 branch) are all complete. It publishes local Maven artifacts and a separate runnable server jar.</desc>
+      <desc>SPaper forks PaperMC/Paper and reuses PurpurMC/Purpur's build tooling only, with none of Purpur's gameplay patches. Milestone 1 (an empty, buildable fork), Milestone 2 (19 hand-ported Gale and Pufferfish performance patches, frozen as a stable 1.21.11 baseline), and Milestones 3 and 4 (the same patch stack reconciled and running as live 26.1.2 and 26.2 branches) are all complete. It publishes local Maven artifacts and a separate runnable server jar.</desc>
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8a8f98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
       <style>text{font-family:'Segoe UI',Arial,sans-serif;}.th{font-size:15px;font-weight:600;}.ts{font-size:12px;opacity:0.75;}</style></defs>
       <rect x="0" y="0" width="680" height="390" fill="#12151c"/>
@@ -291,7 +339,7 @@
       <g><rect x="220" y="30" width="240" height="300" rx="20" fill="#1b1f28" stroke="#8a8f98" stroke-width="1"/><text class="th" x="340" y="56" text-anchor="middle" dominant-baseline="central" fill="#e6e8ec">SPaper</text><text class="ts" x="340" y="76" text-anchor="middle" dominant-baseline="central" fill="#b7bcc5">paperweight-patcher stack</text></g>
       <g><rect x="240" y="100" width="200" height="60" rx="10" fill="#1e3a2f" stroke="#2ec4b6" stroke-width="1"/><text class="th" x="340" y="122" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">Milestone 1 &#10003;</text><text class="ts" x="340" y="141" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">Blank slate, buildable</text></g>
       <g><rect x="240" y="170" width="200" height="52" rx="10" fill="#1e3a2f" stroke="#2ec4b6" stroke-width="1"/><text class="th" x="340" y="190" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">Milestone 2 &#10003;</text><text class="ts" x="340" y="207" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">19 patches, frozen stable</text></g>
-      <g><rect x="240" y="234" width="200" height="52" rx="10" fill="#1e3a2f" stroke="#2ec4b6" stroke-width="1"/><text class="th" x="340" y="254" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">Milestone 3 &#10003;</text><text class="ts" x="340" y="271" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">26.1.2 branch, live</text></g>
+      <g><rect x="240" y="234" width="200" height="52" rx="10" fill="#1e3a2f" stroke="#2ec4b6" stroke-width="1"/><text class="th" x="340" y="254" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">Milestones 3&#8211;4 &#10003;</text><text class="ts" x="340" y="271" text-anchor="middle" dominant-baseline="central" fill="#9ef0e8">26.1.2 + 26.2 branches, live</text></g>
       <text x="340" y="308" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#7a8fd6">com.swag617.spaper</text>
 
       <g><rect x="520" y="60" width="130" height="60" rx="8" fill="#1b1f28" stroke="#5b616b" stroke-width="1"/><text class="th" x="585" y="82" text-anchor="middle" dominant-baseline="central" fill="#e6e8ec">Local Maven repo</text><text class="ts" x="585" y="100" text-anchor="middle" dominant-baseline="central" fill="#b7bcc5">spaper-api / spaper-server</text></g>
@@ -302,12 +350,12 @@
       <line x1="462" y1="90" x2="516" y2="90" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#arrow)"/>
       <line x1="462" y1="200" x2="516" y2="200" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#arrow)"/>
     </svg>
-    <div class="diagram-caption">Paper's source, Purpur's tooling, none of Purpur's gameplay patches — a clean stack to build on.</div>
+    <div class="diagram-caption">Paper's source, Purpur's tooling, none of Purpur's gameplay patches. A clean stack to build on.</div>
   </div>
 
   <div class="section" id="why">
     <div class="section-label"><span>Why SPaper</span></div>
-    <p style="font-size:14.5px;line-height:1.75;color:var(--text-dim);max-width:760px;margin-bottom:28px;">Vanilla Paper is deliberately conservative — it fixes bugs and exposes plugin APIs, but it doesn't touch vanilla behavior for performance. The forks that do (Purpur, Pufferfish, Airplane, and others) solve that by applying hundreds of patches at once, which means running production on someone else's bundled judgment calls about which vanilla behaviors are safe to change, with no way to take just the ones that matter. Those large patch stacks are also notoriously slow to catch up after a new Minecraft release — resolving hundreds of patches against a fresh vanilla source can take other forks weeks or months.</p>
+    <p style="font-size:14.5px;line-height:1.75;color:var(--text-dim);max-width:760px;margin-bottom:28px;">Vanilla Paper is deliberately conservative. It fixes bugs and exposes plugin APIs, but it doesn't touch vanilla behavior for performance. The forks that do (Purpur, Pufferfish, Airplane, and others) solve that by applying hundreds of patches at once, which means running production on someone else's bundled judgment calls about which vanilla behaviors are safe to change, with no way to take just the ones that matter. Those large patch stacks are also notoriously slow to catch up after a new Minecraft release, since resolving hundreds of patches against a fresh vanilla source can take other forks weeks or months.</p>
     <div class="compare-grid">
       <div class="panel compare-col">
         <div class="compare-head">Vanilla Paper</div>
@@ -320,7 +368,7 @@
         <div class="compare-head">A typical big fork</div>
         <ul>
           <li>Hundreds of patches applied wholesale</li>
-          <li>Every behavior change inherited at once — audited or not</li>
+          <li>Every behavior change inherited at once, audited or not</li>
           <li>Often weeks or months behind Paper after an MC update</li>
         </ul>
       </div>
@@ -329,33 +377,33 @@
         <ul>
           <li>19 patches, each read against its real current diff before landing</li>
           <li>Every round verified against a real 82-plugin production server, not a synthetic test setup</li>
-          <li>A small, deliberate stack — fast and low-risk to rebase onto a new Minecraft version</li>
+          <li>A small, deliberate stack that's fast and low-risk to rebase onto a new Minecraft version</li>
         </ul>
       </div>
     </div>
     <div class="panel bench-panel">
       <div class="proof-label">Benchmarked, not just argued</div>
       <div class="bench-headline"><span class="bench-num">37.7%</span>lower average tick time under a calibrated heavy-mob stress test</div>
-      <p>Same world, the same real 82-plugin set, the same hardware — only the jar changed. A mixed 1,800-mob population (zombies, non-farmer villagers, skeletons, piglins — chosen to exercise the specific patches that touch each mob type) was calibrated to push vanilla Paper to roughly 30ms/tick, then held at an identical fixed population across 3 alternating trials per jar, sampling every 10 seconds for 5 minutes each trial.</p>
+      <p>Same world, the same real 82-plugin set, the same hardware. Only the jar changed. A mixed 1,800-mob population of zombies, non-farmer villagers, skeletons and piglins (chosen to exercise the specific patches that touch each mob type) was calibrated to push vanilla Paper to roughly 30ms/tick, then held at an identical fixed population across 3 alternating trials per jar, sampling every 10 seconds for 5 minutes each trial.</p>
       <div class="bench-table">
         <div class="bench-row bench-row--head"><span>Metric</span><span>Vanilla Paper</span><span>SPaper</span></div>
         <div class="bench-row"><span>Avg tick time (MSPT)</span><span>29.87ms</span><span class="bench-win">18.60ms</span></div>
         <div class="bench-row"><span>Avg heap used</span><span>1767.8 MB</span><span class="bench-win">1644.5 MB</span></div>
         <div class="bench-row"><span>Young GC / 5min trial</span><span>148&ndash;234 (erratic)</span><span class="bench-win">189&ndash;192 (steady)</span></div>
       </div>
-      <p class="bench-note">Honest caveat: TPS itself didn't move (both jars held ~19.95) — at this specific load SPaper still has plenty of tick budget left, so this measures "same load, how much cheaper," not "how much more load SPaper can take before TPS drops" (a fair follow-up question, just a different test). The mob population was locked in place to isolate AI/tick cost from combat-driven population decay. Single-machine test; full methodology and raw per-trial numbers available on request.</p>
+      <p class="bench-note">Honest caveat: TPS itself didn't move (both jars held ~19.95). At this specific load SPaper still has plenty of tick budget left, so this measures "same load, how much cheaper," not "how much more load SPaper can take before TPS drops" (a fair follow-up question, just a different test). The mob population was locked in place to isolate AI/tick cost from combat-driven population decay. Single-machine test; full methodology and raw per-trial numbers available on request.</p>
     </div>
     <div class="panel bench-panel">
       <div class="proof-label">The follow-up question, answered</div>
       <div class="bench-headline"><span class="bench-num">70.3%</span>more mob capacity before TPS actually drops</div>
-      <p>Same setup, a different question: instead of holding load constant, each jar's mob population was independently calibrated &mdash; coarse jumps, then fine steps &mdash; to find the exact count where real <code>/tps</code> crosses below 19.5, confirmed with 3 fresh-template trials per jar (36 samples each, 10s intervals). Two real measurement bugs (an unreliable fast-search proxy, and boot-noise contaminating an early reading) were caught and fixed before they could produce false numbers &mdash; neither bad result is in the table below.</p>
+      <p>Same setup, a different question: instead of holding load constant, each jar's mob population was independently calibrated (coarse jumps, then fine steps) to find the exact count where real <code>/tps</code> crosses below 19.5, confirmed with 3 fresh-template trials per jar (36 samples each, 10s intervals). Two real measurement bugs (an unreliable fast-search proxy, and boot-noise contaminating an early reading) were caught and fixed before they could produce false numbers, and neither bad result is in the table below.</p>
       <div class="bench-table">
         <div class="bench-row bench-row--head"><span>Metric</span><span>Vanilla Paper</span><span>SPaper</span></div>
         <div class="bench-row"><span>Threshold mob count</span><span>3,875</span><span class="bench-win">6,600</span></div>
         <div class="bench-row"><span>Mean TPS (36 samples)</span><span>18.217</span><span class="bench-win">19.144</span></div>
         <div class="bench-row"><span>Mean tick time (MSPT)</span><span>54.9ms</span><span class="bench-win">52.2ms</span></div>
       </div>
-      <p class="bench-note">All 6 confirming trials were tightly self-consistent (vanilla: 18.0&ndash;18.4 TPS across 36 samples; SPaper: 18.9&ndash;19.4 across 36 samples) &mdash; not a single lucky run. Boot times were near-identical (72&ndash;73s both jars), so this is runtime capacity, not a startup artifact. Scope, stated plainly: this compares SPaper against vanilla Paper only &mdash; it says nothing about Purpur, Pufferfish, Airplane, or any other fork, and isn't an industry-wide claim.</p>
+      <p class="bench-note">All 6 confirming trials were tightly self-consistent (vanilla: 18.0&ndash;18.4 TPS across 36 samples; SPaper: 18.9&ndash;19.4 across 36 samples). Not a single lucky run. Boot times were near-identical (72&ndash;73s both jars), so this is runtime capacity, not a startup artifact. Scope, stated plainly: this compares SPaper against vanilla Paper only. It says nothing about Purpur, Pufferfish, Airplane, or any other fork, and isn't an industry-wide claim.</p>
     </div>
     <div class="stat-row">
       <div class="panel stat">
@@ -373,7 +421,7 @@
     </div>
     <div class="panel proof-panel">
       <div class="proof-label">Proof in the process</div>
-      <p>Discipline cuts both ways. Alongside the 19 patches that landed, several real candidates were read in full and rejected outright once they turned out to risk actual gameplay behavior instead of a pure performance win — a stuck-entity retry timer, a movement early-return with a physics-correctness edge case, a fire-resistance visual change. <strong>Compatibility gets the same scrutiny</strong>: SPaper's own rebranded version string silently broke ItemsAdder's version-sniffing logic before it was caught and fixed — the kind of subtle plugin-ecosystem bug that's easy to miss on an empty test server and hard to miss when every change is verified against 82 real production plugins instead.</p>
+      <p>Discipline cuts both ways. Alongside the 19 patches that landed, several real candidates were read in full and rejected outright once they turned out to risk actual gameplay behavior instead of a pure performance win: a stuck-entity retry timer, a movement early-return with a physics-correctness edge case, a fire-resistance visual change. <strong>Compatibility gets the same scrutiny</strong>: SPaper's own rebranded version string silently broke ItemsAdder's version-sniffing logic before it was caught and fixed. It's the kind of subtle plugin-ecosystem bug that's easy to miss on an empty test server and hard to miss when every change is verified against 82 real production plugins instead.</p>
     </div>
   </div>
 
@@ -383,12 +431,12 @@
       <div class="panel feature">
         <div class="feature-num">01</div>
         <h3>Tooling without the baggage</h3>
-        <p>Purpur's Gradle patch-stack tooling is genuinely good — its scaffolding for applying, rebasing, and building a Paper-derived patch stack is what SPaper reuses. What got stripped out is every one of Purpur's own gameplay patches, so there's no upstream gameplay behavior to understand, fight, or accidentally inherit.</p>
+        <p>Purpur's Gradle patch-stack tooling is genuinely good. Its scaffolding for applying, rebasing, and building a Paper-derived patch stack is what SPaper reuses. What got stripped out is every one of Purpur's own gameplay patches, so there's no upstream gameplay behavior to understand, fight, or accidentally inherit.</p>
       </div>
       <div class="panel feature">
         <div class="feature-num">02</div>
         <h3>Curated ports, not a wholesale merge</h3>
-        <p>Milestone 2 hand-ported 19 <em>specific</em> patches from <code>Gale</code> and <code>Pufferfish</code> rather than merging either project wholesale — entity activation/AI throttling, line-of-sight and sensing caches, spawn-tick skips, and allocation-reduction wins. Every behavior change that ended up in SPaper was deliberately picked, read against its real current diff, and understood first.</p>
+        <p>Milestone 2 hand-ported 19 <em>specific</em> patches from <code>Gale</code> and <code>Pufferfish</code> rather than merging either project wholesale: entity activation/AI throttling, line-of-sight and sensing caches, spawn-tick skips, and allocation-reduction wins. Every behavior change that ended up in SPaper was deliberately picked, read against its real current diff, and understood first.</p>
       </div>
       <div class="panel feature">
         <div class="feature-num">03</div>
@@ -409,46 +457,162 @@
       <div class="roadmap-item done">
         <div class="roadmap-check">&#10003;</div>
         <div class="roadmap-body">
-          <h3>Milestone 1 — Empty, buildable fork</h3>
-          <p>Forked, rebranded, and confirmed to build with no gameplay or behavior changes of its own — byte-for-byte equivalent to vanilla Paper.</p>
+          <h3>Milestone 1: Empty, buildable fork</h3>
+          <p>Forked, rebranded, and confirmed to build with no gameplay or behavior changes of its own, byte-for-byte equivalent to vanilla Paper.</p>
         </div>
       </div>
       <div class="roadmap-item done">
         <div class="roadmap-check">&#10003;</div>
         <div class="roadmap-body">
-          <h3>Milestone 2 — 19 performance patches landed, frozen as stable</h3>
+          <h3>Milestone 2: 19 performance patches landed, frozen as stable</h3>
           <p>Hand-ported one patch at a time from Gale and Pufferfish, each read against its real current diff and verified with a clean compile plus a full boot against a real 82-plugin production set. Highlights: Dynamic Activation of Brain (throttles distant/idle mob AI ticking), a built-in <code>/spaper health</code> web dashboard, a pre-flight plugin compatibility checker, cached line-of-sight and climbing checks, a linked entity-tracker map, spawn-tick and explosion-resistance allocation skips, and shared block-destruction packets. 1.21.11 is frozen as the stable baseline for this line.</p>
         </div>
       </div>
       <div class="roadmap-item done">
         <div class="roadmap-check">&#10003;</div>
         <div class="roadmap-body">
-          <h3>Milestone 3 — A second live version branch: Minecraft 26.1.2</h3>
-          <p>SPaper is maintained as parallel version branches, not a single moving line — every supported Minecraft version gets its own branch and its own full verification pass, so upgrading never means abandoning a working setup. The full 19-patch stack has been reconciled and verified against Minecraft 26.1.2: every conflict resolved against real current source, a clean standalone boot confirmed, and a full 82-plugin production test run passed cleanly. Future Minecraft versions get their own branch the same way.</p>
+          <h3>Milestone 3: A second live version branch: Minecraft 26.1.2</h3>
+          <p>SPaper is maintained as parallel version branches, not a single moving line. Every supported Minecraft version gets its own branch and its own full verification pass, so upgrading never means abandoning a working setup. The full 19-patch stack has been reconciled and verified against Minecraft 26.1.2: every conflict resolved against real current source, a clean standalone boot confirmed, and a full 82-plugin production test run passed cleanly. Future Minecraft versions get their own branch the same way.</p>
+        </div>
+      </div>
+      <div class="roadmap-item done">
+        <div class="roadmap-check">&#10003;</div>
+        <div class="roadmap-body">
+          <h3>Milestone 4: Minecraft 26.2 branch</h3>
+          <p>The same reconciliation-and-verification process as Milestone 3, run again against 26.2: all 19 patches reconciled against real current Paper 26.2 source, a clean standalone boot confirmed, and a full production plugin test against the 84-jar Emberfall plugin set. SPaper itself boots clean; the only failures were third-party plugins that don't recognize the 26.x version scheme yet, and whose own hardcoded version tables would reject vanilla Paper 26.2 the same way. They're tracked under <a href="#known-issues" style="color:#c0b3d8">Known issues</a> and flagged by <code>/spaper compatcheck</code>.</p>
         </div>
       </div>
       <div class="roadmap-item planned">
         <div class="roadmap-check">&middot;</div>
         <div class="roadmap-body">
-          <h3>Milestone 4 — Minecraft 26.2 branch</h3>
-          <p>The same reconciliation-and-verification process as Milestone 3, run again against 26.2: every patch checked against real current source, a standalone boot confirmed, and a full production plugin test. Not yet started.</p>
-        </div>
-      </div>
-      <div class="roadmap-item planned">
-        <div class="roadmap-check">&middot;</div>
-        <div class="roadmap-body">
-          <h3>Milestone 5 — Minecraft 26.3 branch</h3>
+          <h3>Milestone 5: Minecraft 26.3 branch</h3>
           <p>Same process, next version in line. Not yet started.</p>
         </div>
       </div>
       <div class="roadmap-item planned">
         <div class="roadmap-check">&middot;</div>
         <div class="roadmap-body">
-          <h3>Ongoing — More patches, more tooling</h3>
-          <p>There's no fixed patch-count target — new candidates get read and judged on the same bar as every one that's already landed, on every active branch. Also planned: an auto-update mechanism, and continued expansion of the <code>/spaper health</code> dashboard and compatibility tooling.</p>
+          <h3>Stage 1: Diagnostics</h3>
+          <p>Exception grouping (one full stack trace per distinct error, then periodic count lines instead of thousands of repeats), plain-English plugin blame that names the plugin behind a stack trace and links any matching <code>compatcheck</code> known issue, and a boot report card summarizing which plugins came up OK, failed, or degraded. Built so it isn't tied to SPaper internals and can later ship as a standalone plugin. Lands on 1.21.11 first, then 26.2, one numbered patch per feature.</p>
+        </div>
+      </div>
+      <div class="roadmap-item planned">
+        <div class="roadmap-check">&middot;</div>
+        <div class="roadmap-body">
+          <h3>Stage 2: Data</h3>
+          <p>A 7–30 day history store behind the <code>/spaper health</code> dashboard, always-on per-plugin tick-cost accounting, and incident reports that capture what the server was doing when things went wrong.</p>
+        </div>
+      </div>
+      <div class="roadmap-item planned">
+        <div class="roadmap-check">&middot;</div>
+        <div class="roadmap-body">
+          <h3>Stage 3: Compatibility</h3>
+          <p><code>/spaper compatcheck --target &lt;version&gt;</code> to check a plugin set against a version before upgrading, detection of a stale cached Paperclip jar silently running instead of a new build, and opt-in per-plugin version-string shims.</p>
+        </div>
+      </div>
+      <div class="roadmap-item planned">
+        <div class="roadmap-check">&middot;</div>
+        <div class="roadmap-body">
+          <h3>Stage 4: Operations</h3>
+          <p>Safe auto-update that only proceeds when <code>compatcheck</code> comes back clean for the new build, and the ability to stop a misbehaving scheduled plugin task without restarting the server.</p>
+        </div>
+      </div>
+      <div class="roadmap-item planned">
+        <div class="roadmap-check">&middot;</div>
+        <div class="roadmap-body">
+          <h3>Stage 5: Mods + plugins</h3>
+          <p>Package the diagnostics as a companion plugin for stock Arclight (NeoForge first) and test it on a real modded server before even considering a full "SPaper Hybrid" fork. License compatibility (Arclight vs. SPaper's MIT) gets checked before any fork.</p>
+        </div>
+      </div>
+      <div class="roadmap-item planned">
+        <div class="roadmap-check">&middot;</div>
+        <div class="roadmap-body">
+          <h3>Ongoing: More patches</h3>
+          <p>There's no fixed patch-count target. New candidates get read and judged on the same bar as every one that's already landed, on every active branch.</p>
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="section" id="mods" style="padding-top: 0;">
+    <div class="section-label"><span>Running mods too?</span></div>
+    <div class="panel proof-panel" style="margin-top: 0;">
+      <p>SPaper is a <strong>plugin</strong> server: it runs Bukkit/Paper plugins, not Forge or NeoForge mods. If you need both, the usual answer is a hybrid server such as Arclight, which bolts the Bukkit API onto a modded server. Hybrids work, but be honest with yourself about the trade-off: they're <strong>less stable than plain Paper</strong>, since mods and plugins both reach into the same internals and many plugins assume a pure Paper server. They also tend to lag behind new Minecraft releases.</p>
+      <p style="margin-top: 12px;">The plan (Stage 5 above) is deliberately conservative: first ship SPaper's diagnostics as a companion plugin that runs on <strong>stock</strong> Arclight, so modded servers get the exception grouping, plugin blame and boot report card without switching server software. A full hybrid fork only happens if that proves worthwhile on a real modded server. For a plugin-only server, plain SPaper stays the more stable choice.</p>
+    </div>
+  </div>
+
+  <div class="section" id="releases" style="padding-top: 0;">
+    <div class="section-label"><span>Releases</span></div>
+
+    <div class="panel release-card" id="release-card">
+      <div>
+        <div class="release-eyebrow">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.410-.135-.345-.72-1.410-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="release-live" aria-hidden="true"></span>
+          Latest release
+        </div>
+        <div class="release-tag" id="release-tag">v26.2-build.1</div>
+        <div class="release-meta" id="release-meta">Minecraft 26.2 &middot; Java 25 &middot; Dec 26, 2026</div>
+      </div>
+      <div class="release-actions">
+        <a class="btn btn-primary" id="release-download" href="https://github.com/swag617/SPaper/releases/latest" target="_blank">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Download jar
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/swag617/SPaper/releases" target="_blank">All releases</a>
+      </div>
+      <div class="release-lines" id="release-lines">
+        <div class="release-line"><b>26.2</b><span>v26.2-build.1</span><a href="https://github.com/swag617/SPaper/releases/tag/v26.2-build.1" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>1.21.11</b><span>v1.21.11-build.1</span><a href="https://github.com/swag617/SPaper/releases/tag/v1.21.11-build.1" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>26.1.2</b><span>build from source</span><a href="https://github.com/swag617/SPaper/tree/26.1-rebase" target="_blank">Branch &rarr;</a></div>
+      </div>
+    </div>
+
+    <div class="sub-label">Changelog</div>
+    <div class="changelog">
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>v26.2-build.1</h3><span class="chip chip--new">Minecraft 26.2</span><time datetime="2026-12-26">Dec 26, 2026</time></div>
+        <ul>
+          <li>First release on the 26.2 line: all 19 patches reconciled against Paper 26.2 (<code>e5fe717</code>), clean standalone boot, full production plugin test against the 84-jar Emberfall set.</li>
+          <li><code>/spaper compatcheck</code> now flags three plugin versions that can't detect 26.x yet: AdvancedChests, InventoryRollbackPlus, and ItemsAdder builds that ship an older FastNbt.</li>
+          <li class="fix">Requires Java 25 (true of every Minecraft 26.1+ server, not just SPaper).</li>
+        </ul>
+      </div>
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>v1.21.11-build.1</h3><span class="chip chip--stable">Stable &middot; 1.21.11</span><time datetime="2026-12-26">Dec 26, 2026</time></div>
+        <ul>
+          <li>First numbered release of the frozen 1.21.11 baseline: 19 Gale/Pufferfish performance patches, the <code>/spaper health</code> dashboard, and the <code>/spaper compatcheck</code> pre-flight checker.</li>
+          <li class="fix">Reports Paper's own brand and the classic <code>&lt;mcVersion&gt;-R0.1-SNAPSHOT</code> API version so version-sniffing plugins keep working.</li>
+          <li class="fix">Runs on Java 21+.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-label" id="known-issues">Known issues</div>
+    <div class="issues">
+      <div class="panel issue">
+        <h3>ItemsAdder 4.0.16 won't enable on 26.2</h3>
+        <div class="chips"><span class="chip chip--plugin">Plugin-side</span><span class="chip">26.2</span></div>
+        <p>It loads FastNbt 1.4.16, whose version table stops at 1.21.11, so the lookup returns null and enabling fails with an NPE. Plugins that hook ItemsAdder events (e.g. claims/furniture listeners) lose those hooks as a result. <strong>Fix:</strong> update to an ItemsAdder build that ships FastNbt 1.4.22 or newer, the first version that knows 26.2.</p>
+      </div>
+      <div class="panel issue">
+        <h3>AdvancedChests 45.2 fails to enable on 26.x</h3>
+        <div class="chips"><span class="chip chip--plugin">Plugin-side</span><span class="chip">26.1+</span></div>
+        <p>Its bundled XSeries parses the server version with a regex that only matches <code>MC: 1.x</code>, so <code>(MC: 26.2)</code> throws <em>Failed to parse server version</em>. <strong>Fix:</strong> wait for an AdvancedChests update with a newer XSeries.</p>
+      </div>
+      <div class="panel issue">
+        <h3>InventoryRollbackPlus 1.8.3 fails to enable on 26.2</h3>
+        <div class="chips"><span class="chip chip--plugin">Plugin-side</span><span class="chip">26.2</span></div>
+        <p>Its built-in version list ends at 26.1.2, so it can't map 26.2 and NPEs on enable. Works on the 1.21.11 and 26.1.2 builds. <strong>Fix:</strong> wait for an update that adds 26.2.</p>
+      </div>
+      <div class="panel issue">
+        <h3>Scoreboard libraries that rewrite final packet fields</h3>
+        <div class="chips"><span class="chip chip--fixed">Fixed in SwagCore</span><span class="chip">26.2</span></div>
+        <p>FastBoard 2.1.5 and older set a <code>final</code> field on the team packet by reflection, which 26.2 rejects, producing an error on every scoreboard update. SwagCore 1.0.47 moves to FastBoard 2.2.2, which builds packets without touching final fields. Other plugins that bundle an old FastBoard need the same update.</p>
+      </div>
+    </div>
+    <p class="issues-note">Every issue above was found in a real production plugin test, and each one's root cause traces back to the plugin's own version table or reflection, not to an SPaper patch. Run <code>/spaper compatcheck</code> after installing your plugins to get the same check for your own set.</p>
   </div>
 
   <div class="panel quickstart">
@@ -456,7 +620,7 @@
     <pre><span class="c">git clone</span> https://github.com/swag617/SPaper.git <span class="c">&amp;&amp;</span> <span class="c">cd</span> SPaper
 <span class="p">./gradlew</span> applyAllPatches
 <span class="p">./gradlew</span> createMojmapBundlerJar</pre>
-    <p class="quickstart-note">Needs a <strong>real git clone</strong> — a downloaded zip won't build. A Java 21+ JDK is required; Gradle auto-provisions JDK 25 via toolchains if it isn't already installed. The first <code>applyAllPatches</code> run decompiles and remaps Minecraft, which takes a while &mdash; plain <code>./gradlew build</code> compiles but does <strong>not</strong> produce a runnable server jar, so <code>createMojmapBundlerJar</code> is the step that actually does. See the <a href="https://github.com/swag617/SPaper#readme" target="_blank">README</a> for full setup, first-boot expectations, and troubleshooting.</p>
+    <p class="quickstart-note">Needs a <strong>real git clone</strong>; a downloaded zip won't build. A Java 21+ JDK is required; Gradle auto-provisions JDK 25 via toolchains if it isn't already installed. The first <code>applyAllPatches</code> run decompiles and remaps Minecraft, which takes a while. Plain <code>./gradlew build</code> compiles but does <strong>not</strong> produce a runnable server jar, so <code>createMojmapBundlerJar</code> is the step that actually does. See the <a href="https://github.com/swag617/SPaper#readme" target="_blank">README</a> for full setup, first-boot expectations, and troubleshooting.</p>
   </div>
 </div>
 
@@ -492,6 +656,48 @@ document.addEventListener('click', function (e) {
   document.getElementById('page-transition').classList.add('active');
   setTimeout(() => { window.location.href = href; }, 320);
 });
+
+// Live release card: refreshes the static fallback above from GitHub's public releases API.
+(function () {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lineOf = tag => (tag.match(/^v(.+?)-build\.\d+$/) || [])[1];
+  const fmtDate = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const jarOf = r => (r.assets || []).find(a => /paperclip.*\.jar$/i.test(a.name));
+  const javaFor = line => /^1\./.test(line) ? 'Java 21+' : 'Java 25';
+
+  fetch('https://api.github.com/repos/swag617/SPaper/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(releases => {
+      releases = releases.filter(r => !r.draft && !r.prerelease && lineOf(r.tag_name));
+      if (!releases.length) return;
+      releases.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+
+      const latest = releases[0];
+      const latestLine = lineOf(latest.tag_name);
+      const latestJar = jarOf(latest);
+      document.getElementById('release-tag').textContent = latest.tag_name;
+      document.getElementById('release-meta').textContent =
+        'Minecraft ' + latestLine + ' · ' + javaFor(latestLine) + ' · ' + fmtDate(latest.published_at);
+      document.getElementById('release-download').href = latestJar ? latestJar.browser_download_url : latest.html_url;
+
+      // newest release per version line, newest line first; keep the source-only 26.1.2 row if it has no release
+      const perLine = new Map();
+      releases.forEach(r => { const l = lineOf(r.tag_name); if (!perLine.has(l)) perLine.set(l, r); });
+      let html = '';
+      perLine.forEach((r, line) => {
+        const jar = jarOf(r);
+        html += '<div class="release-line"><b>' + esc(line) + '</b><span>' + esc(r.tag_name) + '</span>'
+          + '<a href="' + esc(jar ? jar.browser_download_url : r.html_url) + '" target="_blank">'
+          + (jar ? 'Download' : 'Get') + ' &rarr;</a></div>';
+      });
+      if (!perLine.has('26.1.2')) {
+        html += '<div class="release-line"><b>26.1.2</b><span>build from source</span>'
+          + '<a href="https://github.com/swag617/SPaper/tree/26.1-rebase" target="_blank">Branch &rarr;</a></div>';
+      }
+      document.getElementById('release-lines').innerHTML = html;
+    })
+    .catch(() => { /* rate-limited or offline: the static fallback stays */ });
+})();
 </script>
 
 </body>
