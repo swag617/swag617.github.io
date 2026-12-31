@@ -496,11 +496,11 @@
           <p>Landed on 1.21.11 and 26.2 as three numbered patches. Exception grouping shows one full stack trace per distinct error on the live console, then a periodic "repeated N times" line instead of thousands of repeats, while <code>logs/latest.log</code> keeps every raw line. Plain-English plugin blame names the plugin behind each new error and mentions any matching <code>compatcheck</code> known issue. A boot report card right after startup lists which plugins came up OK, failed, or degraded. On the 84-plugin Emberfall test set it correctly called out all three outdated plugins and the two plugins that broke because they depend on one of them. Built with no ties to SPaper internals, so it can later ship as a standalone plugin.</p>
         </div>
       </div>
-      <div class="roadmap-item planned">
-        <div class="roadmap-check">&middot;</div>
+      <div class="roadmap-item done">
+        <div class="roadmap-check">&#10003;</div>
         <div class="roadmap-body">
           <h3>Stage 2: Data</h3>
-          <p>A 7–30 day history store behind the <code>/spaper health</code> dashboard, always-on per-plugin tick-cost accounting, and incident reports that capture what the server was doing when things went wrong.</p>
+          <p>Landed on 1.21.11 and 26.2 as seven numbered patches. SPaper now keeps a minute-by-minute health history and tracks what each plugin costs on the main thread. When the server lags, freezes or crashes it writes an incident report with a likely cause in plain English, the plugins that got more expensive, the errors from that window and a flight recording of the minutes around it. It also names plugins that make the main thread wait on the network or a file, fingerprints plugins and configs at every boot so a slowdown can be traced to the change behind it, and lists the chunks whose entities cost the most. Everything stays in <code>spaper-data/</code> on the server; nothing is uploaded. Built with no ties to SPaper internals, so it can later ship as a standalone plugin.</p>
         </div>
       </div>
       <div class="roadmap-item planned">
@@ -571,6 +571,19 @@
 
     <div class="sub-label">Changelog</div>
     <div class="changelog">
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>Stage 2: Data</h3><span class="chip chip--new">In source &middot; next build</span><time datetime="2026-12-31">Dec 31, 2026</time></div>
+        <ul>
+          <li>Health history: one line per minute in <code>spaper-data/history/</code>, drawn as charts by <code>/spaper history</code>.</li>
+          <li><code>/spaper plugins</code>: what each plugin costs on the main thread, in ms per tick, split into events, tasks and commands.</li>
+          <li>Incident reports for sustained lag, long ticks, freezes and crashes, with a likely cause, the plugins that got more expensive, errors from that window, a follow-up 15 minutes later and a <code>recording.jfr</code> flight recording. <code>/spaper incidents</code> lists them.</li>
+          <li><code>/spaper io</code>: plugins that block the main thread on a network call or a file, named the first time it happens.</li>
+          <li><code>/spaper changes</code>: server, Java, plugin and config changes at each boot, and one console line a day when MSPT got clearly worse after one.</li>
+          <li><code>/spaper hotspots</code>: the chunks whose entities and block entities cost the most, what is in them, and the nearest player.</li>
+          <li>Measured cost: about 3 microseconds per tick for history, plugin cost, change tracking and hotspots together on an 81-plugin server, and about 1% average MSPT for the flight recorder.</li>
+          <li>Every part can be switched off under <code>data:</code> in <code>spaper.yml</code>.</li>
+        </ul>
+      </div>
       <div class="panel changelog-entry">
         <div class="changelog-head"><h3>Stage 1: Diagnostics</h3><span class="chip chip--new">In source &middot; next build</span><time datetime="2026-12-27">Dec 27, 2026</time></div>
         <ul>
