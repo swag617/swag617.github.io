@@ -552,8 +552,8 @@
           <span class="release-live" aria-hidden="true"></span>
           Latest release
         </div>
-        <div class="release-tag" id="release-tag">v26.2-build.1</div>
-        <div class="release-meta" id="release-meta">Minecraft 26.2 &middot; Java 25 &middot; Dec 27, 2026</div>
+        <div class="release-tag" id="release-tag">v26.2-build.2</div>
+        <div class="release-meta" id="release-meta">Minecraft 26.2 &middot; Java 25 &middot; Jan 1, 2027</div>
       </div>
       <div class="release-actions">
         <a class="btn btn-primary" id="release-download" href="https://github.com/swag617/SPaper/releases/latest" target="_blank">
@@ -563,8 +563,8 @@
         <a class="btn btn-ghost" href="https://github.com/swag617/SPaper/releases" target="_blank">All releases</a>
       </div>
       <div class="release-lines" id="release-lines">
-        <div class="release-line"><b>26.2</b><span>v26.2-build.1</span><a href="https://github.com/swag617/SPaper/releases/tag/v26.2-build.1" target="_blank">Get &rarr;</a></div>
-        <div class="release-line"><b>1.21.11</b><span>v1.21.11-build.1</span><a href="https://github.com/swag617/SPaper/releases/tag/v1.21.11-build.1" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>26.2</b><span>v26.2-build.2</span><a href="https://github.com/swag617/SPaper/releases/tag/v26.2-build.2" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>1.21.11</b><span>v1.21.11-build.2</span><a href="https://github.com/swag617/SPaper/releases/tag/v1.21.11-build.2" target="_blank">Get &rarr;</a></div>
         <div class="release-line"><b>26.1.2</b><span>build from source</span><a href="https://github.com/swag617/SPaper/tree/26.1-rebase" target="_blank">Branch &rarr;</a></div>
       </div>
     </div>
@@ -572,7 +572,23 @@
     <div class="sub-label">Changelog</div>
     <div class="changelog">
       <div class="panel changelog-entry">
-        <div class="changelog-head"><h3>Stage 2: Data</h3><span class="chip chip--new">In source &middot; next build</span><time datetime="2026-12-31">Dec 31, 2026</time></div>
+        <div class="changelog-head"><h3>v26.2-build.2</h3><span class="chip chip--new">Minecraft 26.2</span><time datetime="2027-01-01">Jan 1, 2027</time></div>
+        <ul>
+          <li>Brings Stage 1 Diagnostics and Stage 2 Data (below) to the 26.2 line.</li>
+          <li>Clean standalone boot of the release jar, and the 84-jar Emberfall plugin test: the same three plugin-side failures as build 1 and nothing new.</li>
+          <li class="fix">Replaces build 1 in place: worlds, plugins and configs carry over, and <code>spaper.yml</code> gains <code>diagnostics:</code> and <code>data:</code> sections on first boot. Still requires Java 25.</li>
+        </ul>
+      </div>
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>v1.21.11-build.2</h3><span class="chip chip--stable">Stable &middot; 1.21.11</span><time datetime="2027-01-01">Jan 1, 2027</time></div>
+        <ul>
+          <li>Brings Stage 1 Diagnostics and Stage 2 Data (below) to the frozen 1.21.11 baseline.</li>
+          <li>Clean standalone boot of the release jar on Java 21, and the 81-plugin production test with no errors from SPaper code.</li>
+          <li class="fix">Replaces build 1 in place: worlds, plugins and configs carry over, and <code>spaper.yml</code> gains <code>diagnostics:</code> and <code>data:</code> sections on first boot. Still runs on Java 21+.</li>
+        </ul>
+      </div>
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>Stage 2: Data</h3><span class="chip chip--new">In build 2</span><time datetime="2026-12-31">Dec 31, 2026</time></div>
         <ul>
           <li>Health history: one line per minute in <code>spaper-data/history/</code>, drawn as charts by <code>/spaper history</code>.</li>
           <li><code>/spaper plugins</code>: what each plugin costs on the main thread, in ms per tick, split into events, tasks and commands.</li>
@@ -585,7 +601,7 @@
         </ul>
       </div>
       <div class="panel changelog-entry">
-        <div class="changelog-head"><h3>Stage 1: Diagnostics</h3><span class="chip chip--new">In source &middot; next build</span><time datetime="2026-12-27">Dec 27, 2026</time></div>
+        <div class="changelog-head"><h3>Stage 1: Diagnostics</h3><span class="chip chip--new">In build 2</span><time datetime="2026-12-27">Dec 27, 2026</time></div>
         <ul>
           <li>Repeated errors are grouped on the live console: the first one prints in full with an <code>#E</code> id, repeats become a summary line every 5 minutes. <code>logs/latest.log</code> is untouched.</li>
           <li>Each new error gets a plain-English line naming the plugin that most likely caused it, plus any matching <code>compatcheck</code> known issue. If it can't tell, it says so instead of guessing.</li>
