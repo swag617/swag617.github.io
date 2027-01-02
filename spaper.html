@@ -309,7 +309,7 @@
 
 <div class="wrap">
   <div class="hero">
-    <div class="hero-status"><span class="release-live" aria-hidden="true"></span>Actively maintained &middot; <b id="hero-build">v26.2-build.2</b> out now</div>
+    <div class="hero-status"><span class="release-live" aria-hidden="true"></span>Actively maintained &middot; <b id="hero-build">v26.2-build.3</b> out now</div>
     <div class="hero-eyebrow">Server Software &middot; Paper Fork</div>
     <h1 class="hero-title">Faster than Paper. <span class="accent">And it tells you why it lagged.</span></h1>
     <p class="hero-sub">SPaper is Paper with <strong>19 audited performance patches</strong> and a <strong>diagnostics suite built in</strong>. It carries far more mobs before TPS drops, and when your server lags, freezes or crashes, it writes you an incident report: what happened, the likely cause in plain English, and the plugins involved. Every release is tested against <strong>80+ real production plugins</strong> before it ships.</p>
@@ -459,7 +459,7 @@
       <div class="panel feature">
         <div class="feature-num">04</div>
         <h3>Upgrades you can trust</h3>
-        <p>Each build drops in over the last one: worlds, plugins and configs carry over, and new settings are added without touching yours. SPaper reports Paper's own brand so version-sniffing plugins keep working, <code>/spaper compatcheck</code> flags known-broken plugin versions, and <code>/spaper changes</code> ties a slowdown to the update behind it.</p>
+        <p>Each build drops in over the last one: worlds, plugins and configs carry over, and new settings are added without touching yours. SPaper reports Paper's own brand so version-sniffing plugins keep working, <code>/spaper compatcheck --target 26.2</code> checks your plugins against a version before you move to it, a startup check catches a new build that never actually started, and <code>/spaper changes</code> ties a slowdown to the update behind it.</p>
       </div>
     </div>
     <p class="bench-note" style="margin-top:14px;">Measured cost on an 81-plugin server: about 3 microseconds per tick for all the always-on tracking together, and about 1% average MSPT for the flight recorder. Every part can be switched off in <code>spaper.yml</code>.</p>
@@ -534,16 +534,16 @@
           <p>Landed on 1.21.11 and 26.2 as seven numbered patches. SPaper now keeps a minute-by-minute health history and tracks what each plugin costs on the main thread. When the server lags, freezes or crashes it writes an incident report with a likely cause in plain English, the plugins that got more expensive, the errors from that window and a flight recording of the minutes around it. It also names plugins that make the main thread wait on the network or a file, fingerprints plugins and configs at every boot so a slowdown can be traced to the change behind it, and lists the chunks whose entities cost the most. Everything stays in <code>spaper-data/</code> on the server; nothing is uploaded. Built with no ties to SPaper internals, so it can ship as a standalone plugin too.</p>
         </div>
       </div>
+      <div class="roadmap-item done">
+        <div class="roadmap-check">&#10003;</div>
+        <div class="roadmap-body">
+          <h3>Stage 3: Compatibility</h3>
+          <p>Landed on 1.21.11 and 26.2 as three numbered patches. <code>/spaper compatcheck --target &lt;version&gt;</code> checks a plugin set against a version before upgrading, offline: known issues for that version plus a scan of each jar for the patterns that broke real plugins on 26.x. Run against an 82-plugin 1.21.11 server with <code>--target 26.2</code>, it named all three plugins that later failed on 26.2. A startup check warns when the build running isn't the one you launched, for example when a cached Paperclip jar keeps running instead of a new build. Opt-in version shims tell one named plugin a different Minecraft version while the server and every other plugin see the real one; on 26.2 they get AdvancedChests and InventoryRollbackPlus running until their updates land.</p>
+        </div>
+      </div>
     </div>
     <div class="sub-label">Next up</div>
     <div class="panel roadmap">
-      <div class="roadmap-item planned">
-        <div class="roadmap-check">&middot;</div>
-        <div class="roadmap-body">
-          <h3>Stage 3: Compatibility</h3>
-          <p><code>/spaper compatcheck --target &lt;version&gt;</code> to check a plugin set against a version before upgrading, detection of a stale cached Paperclip jar silently running instead of a new build, and opt-in per-plugin version-string shims.</p>
-        </div>
-      </div>
       <div class="roadmap-item planned">
         <div class="roadmap-check">&middot;</div>
         <div class="roadmap-body">
@@ -593,8 +593,8 @@
           <span class="release-live" aria-hidden="true"></span>
           Latest release
         </div>
-        <div class="release-tag" id="release-tag">v26.2-build.2</div>
-        <div class="release-meta" id="release-meta">Minecraft 26.2 &middot; Java 25 &middot; Jan 1, 2027</div>
+        <div class="release-tag" id="release-tag">v26.2-build.3</div>
+        <div class="release-meta" id="release-meta">Minecraft 26.2 &middot; Java 25 &middot; Jan 2, 2027</div>
       </div>
       <div class="release-actions">
         <a class="btn btn-primary" id="release-download" href="https://github.com/swag617/SPaper/releases/latest" target="_blank">
@@ -604,14 +604,40 @@
         <a class="btn btn-ghost" href="https://github.com/swag617/SPaper/releases" target="_blank">All releases</a>
       </div>
       <div class="release-lines" id="release-lines">
-        <div class="release-line"><b>26.2</b><span>v26.2-build.2</span><a href="https://github.com/swag617/SPaper/releases/tag/v26.2-build.2" target="_blank">Get &rarr;</a></div>
-        <div class="release-line"><b>1.21.11</b><span>v1.21.11-build.2</span><a href="https://github.com/swag617/SPaper/releases/tag/v1.21.11-build.2" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>26.2</b><span>v26.2-build.3</span><a href="https://github.com/swag617/SPaper/releases/tag/v26.2-build.3" target="_blank">Get &rarr;</a></div>
+        <div class="release-line"><b>1.21.11</b><span>v1.21.11-build.3</span><a href="https://github.com/swag617/SPaper/releases/tag/v1.21.11-build.3" target="_blank">Get &rarr;</a></div>
         <div class="release-line"><b>26.1.2</b><span>build from source</span><a href="https://github.com/swag617/SPaper/tree/26.1-rebase" target="_blank">Branch &rarr;</a></div>
       </div>
     </div>
 
     <div class="sub-label">Changelog</div>
     <div class="changelog">
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>v26.2-build.3</h3><span class="chip chip--new">Minecraft 26.2</span><time datetime="2027-01-02">Jan 2, 2027</time></div>
+        <ul>
+          <li>Brings Stage 3 Compatibility (below) to the 26.2 line.</li>
+          <li>Clean standalone boot of the release jar, and the 84-jar Emberfall plugin test: the same three plugin-side failures as build 2, each now blamed on its 26.2 cause, and nothing new. With version shims, AdvancedChests and InventoryRollbackPlus enable.</li>
+          <li class="fix">Replaces build 2 in place: worlds, plugins and configs carry over, and <code>spaper.yml</code> gains a <code>compatibility:</code> section on first boot. Still requires Java 25.</li>
+        </ul>
+      </div>
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>v1.21.11-build.3</h3><span class="chip chip--stable">Stable &middot; 1.21.11</span><time datetime="2027-01-02">Jan 2, 2027</time></div>
+        <ul>
+          <li>Brings Stage 3 Compatibility (below) to the frozen 1.21.11 baseline.</li>
+          <li>Clean standalone boot of the release jar on Java 21, and the 82-plugin production test with no errors from SPaper code.</li>
+          <li class="fix">Replaces build 2 in place: worlds, plugins and configs carry over, and <code>spaper.yml</code> gains a <code>compatibility:</code> section on first boot. Still runs on Java 21+.</li>
+        </ul>
+      </div>
+      <div class="panel changelog-entry">
+        <div class="changelog-head"><h3>Stage 3: Compatibility</h3><span class="chip chip--new">In build 3</span><time datetime="2027-01-02">Jan 2, 2027</time></div>
+        <ul>
+          <li><code>/spaper compatcheck --target &lt;version&gt;</code>: checks your plugins against a Minecraft version before you upgrade. <em>Likely to break</em> lists known issues for that version and plugins whose <code>api-version</code> is too new; <em>Worth a look</em> comes from a scan of each jar for version lists that end too early and 1.x-only version parsing. Offline: nothing leaves the server.</li>
+          <li>Known issues now follow the version: <code>compatcheck</code> and the boot report only mention issues for the Minecraft version you run, and the boot report names the cause specific to it.</li>
+          <li>Stale jar check: after startup, a warning when the build running isn't the one you launched, the server was started from its cached copy under <code>versions/</code>, or a newer SPaper jar sits unused in the server folder.</li>
+          <li>Opt-in version shims under <code>compatibility.version-shims</code>: tell one named plugin a different Minecraft version while the server and every other plugin see the real one. Logged as a warning at every startup; <code>compatcheck</code> prints the line for known issues where a shim was verified.</li>
+          <li>Measured cost: the checks run off the main thread, and shims cost nothing unless one is set (then about 1 microsecond per version read).</li>
+        </ul>
+      </div>
       <div class="panel changelog-entry">
         <div class="changelog-head"><h3>v26.2-build.2</h3><span class="chip chip--new">Minecraft 26.2</span><time datetime="2027-01-01">Jan 1, 2027</time></div>
         <ul>
@@ -678,12 +704,12 @@
       <div class="panel issue">
         <h3>AdvancedChests 45.2 fails to enable on 26.x</h3>
         <div class="chips"><span class="chip chip--plugin">Plugin-side</span><span class="chip">26.1+</span></div>
-        <p>Its bundled XSeries parses the server version with a regex that only matches <code>MC: 1.x</code>, so <code>(MC: 26.2)</code> throws <em>Failed to parse server version</em>. <strong>Fix:</strong> wait for an AdvancedChests update with a newer XSeries.</p>
+        <p>Its bundled XSeries parses the server version with a regex that only matches <code>MC: 1.x</code>, so <code>(MC: 26.2)</code> throws <em>Failed to parse server version</em>. <strong>Fix:</strong> wait for an AdvancedChests update with a newer XSeries. <strong>Workaround</strong> (build 3, at your own risk): the version shim <code>AdvancedChests: "1.21.11"</code> gets it running; <code>/spaper compatcheck</code> prints the line.</p>
       </div>
       <div class="panel issue">
         <h3>InventoryRollbackPlus 1.8.3 fails to enable on 26.2</h3>
         <div class="chips"><span class="chip chip--plugin">Plugin-side</span><span class="chip">26.2</span></div>
-        <p>Its built-in version list ends at 26.1.2, so it can't map 26.2 and NPEs on enable. Works on the 1.21.11 and 26.1.2 builds. <strong>Fix:</strong> wait for an update that adds 26.2.</p>
+        <p>Its built-in version list ends at 26.1.2, so it can't map 26.2 and NPEs on enable. Works on the 1.21.11 and 26.1.2 builds. <strong>Fix:</strong> wait for an update that adds 26.2. <strong>Workaround</strong> (build 3, at your own risk): the version shim <code>InventoryRollbackPlus: "26.1.2"</code> gets it running; <code>/spaper compatcheck</code> prints the line.</p>
       </div>
       <div class="panel issue">
         <h3>Scoreboard libraries that rewrite final packet fields</h3>
@@ -691,7 +717,7 @@
         <p>FastBoard 2.1.5 and older set a <code>final</code> field on the team packet by reflection, which 26.2 rejects, producing an error on every scoreboard update. SwagCore 1.0.47 moves to FastBoard 2.2.2, which builds packets without touching final fields. Other plugins that bundle an old FastBoard need the same update.</p>
       </div>
     </div>
-    <p class="issues-note">Every issue above was found in a real production plugin test, and each one's root cause traces back to the plugin's own version table or reflection, not to an SPaper patch. Run <code>/spaper compatcheck</code> after installing your plugins to get the same check for your own set.</p>
+    <p class="issues-note">Every issue above was found in a real production plugin test, and each one's root cause traces back to the plugin's own version table or reflection, not to an SPaper patch. Run <code>/spaper compatcheck</code> after installing your plugins, or <code>/spaper compatcheck --target 26.2</code> before upgrading, to get the same check for your own set.</p>
   </div>
 
   <div class="panel quickstart">
